@@ -1,0 +1,98 @@
+
+{% extends 'base.html' %}
+
+{% block title %}SoundWave — Музыка{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h2>Добро пожаловать в SoundWave</h2>
+        <p>Твоя любимая музыка всегда рядом.</p>
+    </div>
+
+    <form method="GET" class="search">
+        <input type="text" name="q" placeholder="Найти музыку..." value="{{ query }}">
+        <button type="submit">⌕</button>
+    </form>
+</header>
+
+<section class="welcome">
+    <div>
+        <span>ТВОЙ МУЗЫКАЛЬНЫЙ МИР</span>
+        <h1>Почувствуй<br>каждый бит.</h1>
+        <p>Открывай новые песни и слушай любимые композиции.</p>
+        <a href="#music" class="main-button">Слушать музыку</a>
+    </div>
+</section>
+
+<section id="music">
+    <h2>Популярная музыка</h2>
+
+    <div class="music-grid">
+        {% for song in songs %}
+        <div class="music-card">
+
+            {% if song.cover %}
+                <img src="{{ song.cover.url }}" alt="{{ song.title }}">
+            {% elif song.album and song.album.cover %}
+                <img src="{{ song.album.cover.url }}" alt="{{ song.title }}">
+            {% else %}
+                <div class="cover-placeholder">♫</div>
+            {% endif %}
+
+            <h3>{{ song.title }}</h3>
+            <p>{{ song.artist.name }}</p>
+
+            <button
+                class="song-play"
+                data-audio="{{ song.audio.url }}"
+                data-title="{{ song.title }}"
+                data-artist="{{ song.artist.name }}"
+                data-cover="{% if song.cover %}{{ song.cover.url }}{% elif song.album and song.album.cover %}{{ song.album.cover.url }}{% endif %}">
+                ▶ Слушать
+            </button>
+
+        </div>
+        {% empty %}
+        <p>Пока нет песен. Добавь музыку через админ-панель!</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="artists">
+    <h2>Исполнители</h2>
+
+    <div class="artist-list">
+        {% for artist in artists %}
+        <div class="artist-card">
+            {% if artist.photo %}
+                <img src="{{ artist.photo.url }}" alt="{{ artist.name }}">
+            {% else %}
+                <div class="artist-placeholder">♫</div>
+            {% endif %}
+            <h3>{{ artist.name }}</h3>
+        </div>
+        {% empty %}
+        <p>Исполнителей пока нет.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="playlists">
+    <h2>Плейлисты</h2>
+
+    <div class="music-grid">
+        {% for playlist in playlists %}
+        <div class="playlist-card">
+            <div class="cover-placeholder">▤</div>
+            <h3>{{ playlist.name }}</h3>
+            <p>{{ playlist.songs.count }} песен</p>
+        </div>
+        {% empty %}
+        <p>Пока нет плейлистов.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

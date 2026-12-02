@@ -1,0 +1,35 @@
+
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block content %}
+<div class="text-center page-heading">
+    <p class="welcome-text">✿ WHAT I CAN DO ✿</p>
+    <h2>My Skills</h2>
+    <p>My abilities and knowledge ♡</p>
+</div>
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card skill-card h-100">
+            <h3>💻 HARD SKILLS</h3>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">🐍 Python (OOP, Basic)</li>
+                <li class="list-group-item">🌐 HTML & CSS</li>
+                <li class="list-group-item">⚙️ Django Framework</li>
+                <li class="list-group-item">🗄️ SQL</li>
+                <li class="list-group-item">🐙 Git & GitHub</li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card skill-card h-100">
+            <h3>🌸 SOFT SKILLS</h3>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">✧ Critical Thinking</li>
+                <li class="list-group-item">✧ Time Management</li>
+                <li class="list-group-item">✧ Open-mindedness</li>
+                <li class="list-group-item">✧ Communication</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

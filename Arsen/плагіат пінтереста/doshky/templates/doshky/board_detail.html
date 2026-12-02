@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ board.title }} | Pinterest{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{{ board.title }}</h1>
+
+        {% if board.description %}
+            <p class="subtitle">{{ board.description }}</p>
+        {% endif %}
+
+        <p class="subtitle">
+            Автор: {{ board.owner.username }}
+        </p>
+    </div>
+
+    {% if request.user == board.owner %}
+        <a href="{% url 'board_create' %}" class="btn-primary">
+            + Нова дошка
+        </a>
+    {% endif %}
+</div>
+
+<div class="pin-grid">
+    {% for save in saves %}
+        <div class="pin-card">
+            <a href="{% url 'pin_detail' save.pin.pk %}">
+                <img src="{{ save.pin.image.url }}" alt="{{ save.pin.title }}">
+            </a>
+
+            <div class="pin-info">
+                <h3>{{ save.pin.title }}</h3>
+                <p>{{ save.pin.description|truncatewords:15 }}</p>
+
+                <small>
+                    Автор: {{ save.pin.author.username }}
+                </small>
+            </div>
+        </div>
+    {% empty %}
+        <div class="empty-state">
+            <h2>Дошка поки порожня</h2>
+            <p>Збережені піни з'являться тут.</p>
+            <a href="{% url 'pin_list' %}" class="btn-primary">
+                Переглянути піни
+            </a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

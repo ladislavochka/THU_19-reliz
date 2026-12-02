@@ -1,0 +1,40 @@
+
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block content %}
+<div class="text-center page-heading">
+    <p class="welcome-text">✿ MY WORK ✿</p>
+    <h2>My Projects</h2>
+    <p>Here are some projects I've developed ♡</p>
+</div>
+<div class="row row-cols-1 row-cols-md-2 g-4">
+    <div class="col">
+        <div class="card project-card h-100">
+            <img src="{% static 'images/project1.png' %}" class="card-img-top project-img" alt="Booking system">
+            <div class="card-body">
+                <span class="project-tag">✧ Web Development</span>
+                <h5 class="card-title">Booking System</h5>
+                <p class="card-text">
+                    An online booking system that lets customers schedule,
+                    manage, and pay for appointments directly through the web.
+                </p>
+                <a href="#" class="anime-btn">Watch Site ↗</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card project-card h-100">
+            <img src="{% static 'images/project2.png' %}" class="card-img-top project-img" alt="Website">
+            <div class="card-body">
+                <span class="project-tag">✧ Frontend</span>
+                <h5 class="card-title">My Website</h5>
+                <p class="card-text">
+                    A creative website with a modern design,
+                    interactive elements, and responsive layout.
+                </p>
+                <a href="#" class="anime-btn">Watch Code ↗</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

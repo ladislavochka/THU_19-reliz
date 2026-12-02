@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Дошки | Pinterest{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Дошки користувача {{ profile_user.username }}</h1>
+        <p class="subtitle">Колекції збережених ідей</p>
+    </div>
+
+    {% if request.user == profile_user %}
+        <a href="{% url 'board_create' %}" class="btn-primary">
+            + Створити дошку
+        </a>
+    {% endif %}
+</div>
+
+<div class="board-grid">
+    {% for board in boards %}
+        <a href="{% url 'board_detail' username=profile_user.username slug=board.slug %}" class="board-card">
+            <div class="board-preview">
+                <span>📌</span>
+            </div>
+
+            <div class="board-info">
+                <h3>{{ board.title }}</h3>
+
+                {% if board.description %}
+                    <p>{{ board.description }}</p>
+                {% endif %}
+
+                <small>
+                    {% if board.is_private %}
+                        🔒 Приватна дошка
+                    {% else %}
+                        🌍 Публічна дошка
+                    {% endif %}
+                </small>
+            </div>
+        </a>
+    {% empty %}
+        <div class="empty-state">
+            <h2>Тут поки немає дошок</h2>
+            <p>Створи першу дошку та почни збирати ідеї.</p>
+
+            {% if request.user == profile_user %}
+                <a href="{% url 'board_create' %}" class="btn-primary">
+                    Створити дошку
+                </a>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Створити дошку | Pinterest{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Створи дошку</h1>
+    <p class="subtitle">Збирай улюблені ідеї в одному місці</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn-primary">
+            Створити дошку
+        </button>
+    </form>
+
+    <a href="{% url 'pin_list' %}" class="back-link">
+        Скасувати
+    </a>
+</div>
+{% endblock %}

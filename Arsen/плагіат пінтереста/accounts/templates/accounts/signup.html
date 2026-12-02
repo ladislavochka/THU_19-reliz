@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+
+{% block title %}Реєстрація — Pinterest{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h1 style="text-align:center; color:#e60023;">Pinterest</h1>
+
+    <h2 style="text-align:center; margin:15px 0;">
+        Створи акаунт
+    </h2>
+
+    <p style="text-align:center; color:#777;">
+        Зберігай ідеї та знаходь натхнення.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-red">
+            Зареєструватися
+        </button>
+    </form>
+
+    <p style="text-align:center; margin-top:20px;">
+        Вже маєш акаунт?
+        <a href="{% url 'login' %}" style="color:#e60023;">
+            Увійти
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

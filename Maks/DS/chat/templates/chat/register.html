@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Реєстрація — Local Discord</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#313338] text-gray-100 h-screen flex items-center justify-center font-sans">
+    <div class="bg-[#2b2d31] p-8 rounded-lg shadow-lg w-96">
+        <h2 class="text-2xl font-bold text-center mb-6">Створити акаунт</h2>
+        
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            {% for field in form %}
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-300 mb-1">{{ field.label }}</label>
+                    <input type="{{ field.field.widget.input_type }}" name="{{ field.name }}" 
+                           class="w-full p-2.5 rounded bg-[#1e1f22] text-white border border-transparent focus:border-[#5865f2] outline-none" required>
+                    {% if field.errors %}
+                        <p class="text-red-400 text-xs mt-1">{{ field.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="w-full bg-[#5865f2] hover:bg-[#4752c4] text-white font-medium py-2.5 rounded transition">
+                Продовжити
+            </button>
+        </form>
+        <p class="text-xs text-gray-400 mt-4">
+            Вже є акаунт? <a href="{% url 'login' %}" class="text-[#00a8fc] hover:underline">Увійти</a>
+        </p>
+    </div>
+</body>
+</html>

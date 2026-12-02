@@ -1,0 +1,101 @@
+
+{% extends "base.html" %}
+
+{% block title %}Головна — Pinterest{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Знайди натхнення ✨</h1>
+<p class="subtitle">Ідеї, які хочеться зберегти.</p>
+
+<div class="pins-grid">
+    <div class="pin-grid">
+
+    <div class="pin-card">
+        <img
+            src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600"
+            alt="Minimalist interior design"
+        >
+        <div class="pin-info">
+            <h3>Minimalist Interior</h3>
+            <p>Ідеї для затишного та стильного інтер'єру</p>
+        </div>
+    </div>
+
+    <div class="pin-card">
+        <img
+            src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600"
+            alt="Cozy coffee shop"
+        >
+        <div class="pin-info">
+            <h3>Cozy Coffee Shop</h3>
+            <p>Натхнення для кав'ярень та відпочинку</p>
+        </div>
+    </div>
+
+    <div class="pin-card">
+        <img
+            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600"
+            alt="Travel inspiration"
+        >
+        <div class="pin-info">
+            <h3>Travel Inspiration</h3>
+            <p>Красиві місця для наступної подорожі</p>
+        </div>
+    </div>
+
+</div>
+    {% for pin in pins %}
+        <div class="pin-card">
+            <a href="{% url 'pin_detail' pin.pk %}">
+                <img src="{{ pin.image.url }}" class="pin-image" alt="{{ pin.title }}">
+            </a>
+
+            <div class="pin-info">
+                <h3 class="pin-title">{{ pin.title }}</h3>
+                <p class="pin-author">
+                    {{ pin.author.username }}
+                </p>
+
+                <div class="tags">
+                    {% for tag in pin.tags.all %}
+                        <span class="tag">{{ tag.name }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="empty">
+            <h2>Поки що тут порожньо</h2>
+            <p>Стань першим, хто поділиться ідеєю!</p>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'pin_create' %}" class="btn btn-red">
+                    Створити пін
+                </a>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+
+{% if pins.has_other_pages %}
+    <div class="pagination">
+
+        {% if pins.has_previous %}
+            <a href="?page={{ pins.previous_page_number }}" class="btn btn-light">
+                ← Назад
+            </a>
+        {% endif %}
+
+        <span>Сторінка {{ pins.number }} з {{ pins.paginator.num_pages }}</span>
+
+        {% if pins.has_next %}
+            <a href="?page={{ pins.next_page_number }}" class="btn btn-light">
+                Далі →
+            </a>
+        {% endif %}
+
+    </div>
+{% endif %}
+
+{% endblock %}

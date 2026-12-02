@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block title %}Вхід — Pinterest{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h1 style="text-align:center; color:#e60023;">
+        Pinterest
+    </h1>
+
+    <h2 style="text-align:center; margin:15px 0;">
+        З поверненням!
+    </h2>
+
+    <p style="text-align:center; color:#777;">
+        Увійди, щоб продовжити пошук ідей.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        <button type="submit" class="btn btn-red">
+            Увійти
+        </button>
+    </form>
+
+    <p style="text-align:center; margin-top:20px;">
+        Ще немає акаунта?
+        <a href="{% url 'signup' %}" style="color:#e60023;">
+            Реєстрація
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

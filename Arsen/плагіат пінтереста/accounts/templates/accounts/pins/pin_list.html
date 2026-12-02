@@ -1,0 +1,17 @@
+{% extends "accounts/base.html" %}
+{% block title %}Стрічка{% endblock %}
+{% block content %}
+  <h1>Стрічка</h1>
+  <p><a href="{% url 'pin_create' %}">+ Додати пін</a></p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px">
+    {% for pin in pins %}
+      <a href="{% url 'pin_detail' pin.pk %}" style="text-decoration:none;color:inherit">
+        <img src="{{ pin.image.url }}" alt="{{ pin.title }}"
+             style="width:100%;border-radius:12px;display:block">
+        <strong>{{ pin.title }}</strong>
+      </a>
+    {% empty %}
+      <p>Пінів ще немає.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

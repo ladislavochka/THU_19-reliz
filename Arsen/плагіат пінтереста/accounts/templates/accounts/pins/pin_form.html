@@ -1,0 +1,16 @@
+{% extends "accounts/base.html" %}
+{% block title %}{{ pin.title }}{% endblock %}
+{% block content %}
+  <h1>{{ pin.title }}</h1>
+  <img src="{{ pin.image.url }}" alt="{{ pin.title }}" style="max-width:100%;border-radius:12px">
+  <p>{{ pin.description|linebreaks }}</p>
+  <p>
+    {% for tag in pin.tags.all %}
+      <span style="background:#eee;padding:2px 8px;border-radius:10px">#{{ tag.name }}</span>
+    {% endfor %}
+  </p>
+  <p>Автор: {{ pin.author.username }} · {{ pin.created_at|date:"d.m.Y H:i" }}</p>
+  {% if pin.author == user %}
+    <a href="{% url 'pin_edit' pin.pk %}">Редагувати</a>
+  {% endif %}
+{% endblock %}

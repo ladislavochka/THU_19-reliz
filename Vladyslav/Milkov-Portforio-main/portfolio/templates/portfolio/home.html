@@ -1,0 +1,21 @@
+
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block content %}
+<div class="hero-section text-center">
+    <div class="anime-image">
+        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500" alt="Anime illustration">
+    </div>
+    <p class="welcome-text">✿ WELCOME TO MY WORLD ✿</p>
+    <h1>Hello, I'm <span>Vladyslav</span></h1>
+    <p class="hero-description">
+        Welcome to my personal portfolio website.
+        I'm a developer who loves creating beautiful things!
+    </p>
+    <div class="hero-buttons">
+        <a href="{% url 'projects' %}" class="anime-btn">View Projects ♡</a>
+        <a href="{% url 'skills' %}" class="anime-btn secondary-btn">My Skills</a>
+    </div>
+    <div class="decoration">✧ ⋆｡˚ ☾ ˚｡⋆ ✧</div>
+</div>
+{% endblock %}

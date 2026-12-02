@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Плейлисты — SoundWave{% endblock %}
+
+{% block content %}
+
+<h1>Мои плейлисты</h1>
+<p>Подборки музыки в SoundWave.</p>
+
+<div class="music-grid">
+
+    {% for playlist in playlists %}
+
+        <div class="playlist-card">
+
+            <div class="cover-placeholder">♫</div>
+
+            <h3>{{ playlist.name }}</h3>
+
+            <p>{{ playlist.songs.count }} песен</p>
+
+            <ul>
+                {% for song in playlist.songs.all %}
+                    <li>{{ song.title }} — {{ song.artist.name }}</li>
+                {% empty %}
+                    <li>Пока нет песен.</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+    {% empty %}
+        <p>Плейлистов пока нет. Добавь их через админ-панель.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

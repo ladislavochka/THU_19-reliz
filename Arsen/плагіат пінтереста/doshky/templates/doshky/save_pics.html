@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Зберегти пін | Pinterest{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Зберегти пін</h1>
+
+    <div class="pin-preview">
+        <img src="{{ pin.image.url }}" alt="{{ pin.title }}">
+        <h3>{{ pin.title }}</h3>
+    </div>
+
+    <p class="subtitle">
+        Обери дошку, до якої хочеш зберегти цей пін.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn-primary">
+            Зберегти
+        </button>
+    </form>
+
+    <a href="{% url 'pin_detail' pin.pk %}" class="back-link">
+        Назад до піна
+    </a>
+</div>
+{% endblock %}

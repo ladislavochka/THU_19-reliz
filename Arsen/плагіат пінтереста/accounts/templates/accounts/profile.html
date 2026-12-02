@@ -1,0 +1,46 @@
+
+{% extends "base.html" %}
+
+{% block title %}Мій профіль — Pinterest{% endblock %}
+
+{% block content %}
+
+<div class="profile-header">
+
+    {% if profile.avatar %}
+        <img src="{{ profile.avatar.url }}" class="profile-avatar" alt="Аватар">
+    {% else %}
+        <div class="profile-avatar" style="display:inline-flex; align-items:center; justify-content:center; font-size:45px;">
+            👤
+        </div>
+    {% endif %}
+
+    <h1 class="profile-name">{{ request.user.username }}</h1>
+
+    <p class="profile-bio">
+        {{ profile.bio|default:"Розкажи трохи про себе..." }}
+    </p>
+
+    <a href="{% url 'board_list' request.user.username %}" class="btn btn-light">
+        Мої дошки
+    </a>
+
+</div>
+
+<div class="form-card">
+
+    <h2 style="margin-bottom:20px;">Редагувати профіль</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-red">
+            Зберегти зміни
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}
